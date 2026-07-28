@@ -19,7 +19,7 @@ export const profile: Profile = {
     "I'm deliberately building on that foundation toward data engineering — pipelines, cloud-native data infrastructure, and analytics systems — because strong backend engineering is exactly what data engineering is built on.",
   ],
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/hemanthpolineni", handle: "hemanthpolineni" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/hemanth-polineni/", handle: "hemanthpolineni" },
     { label: "GitHub", href: "https://github.com/Hemanthpolineni", handle: "Hemanthpolineni" },
     { label: "Email", href: "mailto:hemanthpolineni4@gmail.com", handle: "hemanthpolineni4@gmail.com" },
   ],
