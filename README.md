@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hemanth Polineni — Portfolio
 
-## Getting Started
+A premium, motion-driven personal portfolio. Original implementation inspired by the *design language* of award-style portfolios (see `BLUEPRINT.md`) — no proprietary assets reused.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Motion · GSAP · Lenis · split-type · Zod.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # runs content validation, type-check, then builds
+npm run start      # serve the production build
+npm run validate:content   # validate content against domain schemas
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set the canonical URL for SEO/sitemap before deploying:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# .env.local
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Architecture (layered, domain-first)
 
-## Learn More
+Dependencies point inward toward the domain; UI has no business logic.
 
-To learn more about Next.js, take a look at the following resources:
+```
+content/            DOMAIN (read model)
+  data/*.ts         source of truth — edit your content HERE
+  schemas/          Zod invariants (build-time validation)
+  registry.ts       CONTENT-ACCESS BOUNDARY — the only way UI reads content
+types/              shared domain types
+lib/                utils, gsap surface, animation presets, constants, seo
+hooks/              useMediaQuery, useReducedMotion, useMagnetic
+components/
+  providers/        Theme, SmoothScroll (Lenis), Cursor, UI context
+  primitives/       Section, AnimatedHeading, RevealText, ImageReveal, Marquee, Magnetic, Button, Label, MetricBadge
+  chrome/           Preloader, Navbar, MobileMenu, ThemeToggle, ScrollProgress, Cursor, Footer
+  sections/         Hero, SkillsMarquee, Work, About, Experience, Certifications, SkillsDetail, Contact
+app/                layout, page, work/[slug], not-found, sitemap, robots
+scripts/            validate-content.ts (wired to prebuild)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Rules that keep it clean
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Never import `content/data/*` directly in a component.** Always go through `content/registry.ts` selectors (`getProfile()`, `getFeaturedProjects()`, `getProjectBySlug()`, …). That's the single seam to later swap for a CMS.
+- Content is validated at build time (`prebuild` → `validate:content`); malformed content fails the build.
+- All motion respects `prefers-reduced-motion` and gates desktop-only effects (cursor, magnetic, hover image) behind pointer/breakpoint checks.
 
-## Deploy on Vercel
+## Editing content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Everything you show lives in `content/data/`. Edit those files, then `npm run validate:content`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Placeholders to fill in
+
+- `content/data/profile.ts` — add your **GitHub URL** (currently `{{ ADD YOUR GITHUB URL }}`); optionally uncomment `availability`.
+- `content/data/projects.ts` — expand each `description`, add `year`, `metrics`, `links` (repo/live), and `cover` images.
+- Cover images: drop files in `public/images/` and set `cover: "/images/<file>.webp"`. Without a cover, a clean monochrome placeholder is shown.
+
+## Theme
+
+Monochrome dual-theme via CSS variables in `app/globals.css` (`:root` / `[data-theme="dark"]`) mapped to Tailwind utilities with `@theme inline`. Theme is persisted in `localStorage` and applied pre-paint by an inline script in `app/layout.tsx` (no flash).
+
+## Deploy
+
+Deploy to Vercel (native Next.js 16). Set `NEXT_PUBLIC_SITE_URL`. `npm run build` must pass (it gates on content validation + type-check).
