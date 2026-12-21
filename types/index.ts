@@ -49,19 +49,17 @@ export interface Project {
   category: string;
   year?: string;
   role?: string;
-  /** What the work covered, e.g. "Event-driven pipeline · AWS". Falls back to `role`. */
   scope?: string;
   /** Exact substring of `title` to set in serif italic. */
   titleEmphasis?: string;
   /** One-line outcome / hook. */
   summary: string;
-  /** Optional longer body for the case-study page. */
-  description?: string[];
+  overview: string;
+  contribution: string;
+  outcome: string;
   stack: string[];
   metrics?: Metric[];
   links?: ProjectLink[];
-  /** Path under /public. Falls back to a generated gradient when absent. */
-  cover?: string;
   featured?: boolean;
 }
 

@@ -1,31 +1,30 @@
+import Link from "next/link";
 import { Section } from "@/components/primitives/Section";
 import { SectionHeader } from "@/components/primitives/SectionHeader";
 import { ProjectRow } from "./ProjectRow";
-import { getFeaturedProjects } from "@/content/registry";
-
-/** Spelled-out counts read better than digits in the display line. */
-const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+import { getProjects, getFeaturedProjects } from "@/content/registry";
 
 export function Work() {
-  const projects = getFeaturedProjects();
-  const years = projects.map((p) => p.year).filter(Boolean) as string[];
-  const span =
-    years.length > 0
-      ? `${years.reduce((a, b) => (a < b ? a : b))} — ${years.reduce((a, b) => (a > b ? a : b))}`
-      : undefined;
-
+  const other = getProjects().filter(p => !p.featured);
   return (
     <Section id="work">
-      <SectionHeader marker="Selected Work" meta={span} rule>
-        {COUNT_WORDS[projects.length] ?? projects.length} systems,{" "}
-        <span className="serif-italic">built end-to-end.</span>
+      <SectionHeader marker="Selected work" rule>
+        Systems I’ve <span className="serif-italic">helped build.</span>
       </SectionHeader>
-
-      <div>
-        {projects.map((p) => (
-          <ProjectRow key={p.slug} project={p} />
-        ))}
-      </div>
+      {getFeaturedProjects().map(p => <ProjectRow key={p.slug} project={p} />)}
+      {["More at NCompas", "Independent projects"].map((label, i) => (
+        <div key={label} className="mt-10">
+          <SectionHeader marker={label} rule />
+          {other.filter(p => (p.scope === "Independent") === Boolean(i)).map(p => (
+            <Link prefetch={false} key={p.slug} href={`/work/${p.slug}`} className="group flex items-baseline gap-5 border-b border-line py-4">
+              <span className="label-mono">{p.index}</span>
+              <h3 className="serif text-h3 group-hover:italic">{p.title}</h3>
+              <span className="label-mono ml-auto hidden md:block">{p.category}</span>
+              <span className="ml-auto md:ml-0">↗</span>
+            </Link>
+          ))}
+        </div>
+      ))}
     </Section>
   );
 }

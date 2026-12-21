@@ -4,13 +4,13 @@ import type { ExperienceItem } from "@/types";
 export const experience: ExperienceItem[] = [
   {
     company: "NCompas Technology Solutions Inc.",
-    role: "Associate Software Engineer",
+    role: "Software Engineer",
     period: "Jun 2026 — Present",
     location: "Hyderabad, India",
     current: true,
     bullets: [
-      "Converted to full-time from an internship based on performance.",
-      "Building and shipping production application features across the stack.",
+      "Build backend services and enterprise applications with FastAPI, PostgreSQL and React.",
+      "Work across AI agents, retrieval-augmented generation (RAG) and data integration in Azure Databricks.",
     ],
   },
   {

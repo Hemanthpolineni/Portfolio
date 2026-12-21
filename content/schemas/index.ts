@@ -39,11 +39,12 @@ export const projectSchema = z.object({
   scope: z.string().optional(),
   titleEmphasis: z.string().optional(),
   summary: z.string().min(1),
-  description: z.array(z.string()).optional(),
+  overview: z.string().min(1),
+  contribution: z.string().min(1),
+  outcome: z.string().min(1),
   stack: z.array(z.string().min(1)).min(1),
   metrics: z.array(metricSchema).optional(),
   links: z.array(z.object({ label: z.string().min(1), href: z.string().min(1) })).optional(),
-  cover: z.string().optional(),
   featured: z.boolean().optional(),
 });
 

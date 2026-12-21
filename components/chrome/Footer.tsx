@@ -8,7 +8,7 @@ export function Footer() {
 
   const toTop = () => {
     if (lenis) lenis.scrollTo(0);
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    else window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   return (

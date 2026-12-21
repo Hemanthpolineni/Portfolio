@@ -16,7 +16,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const current = (document.documentElement.dataset.theme as Theme) || "light";
-    setThemeState(current);
+    const frame = requestAnimationFrame(() => setThemeState(current));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const setTheme = useCallback((t: Theme) => {

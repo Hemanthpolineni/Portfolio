@@ -1,7 +1,8 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
-import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import type Lenis from "lenis";
+
 
 const LenisContext = createContext<Lenis | null>(null);
 
@@ -12,25 +13,28 @@ export function useLenis(): Lenis | null {
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
-    // Respect reduced-motion: fall back to native scrolling.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduced) return;
+    const mouse = window.matchMedia("(pointer: fine)");
+    let disposed = false;
+    let instance: Lenis | undefined;
 
-    const instance = new Lenis({ lerp: 0.1, smoothWheel: true });
-    setLenis(instance);
+    async function enable() {
+      const { default: SmoothScroll } = await import("lenis");
+      if (disposed || !mouse.matches) return;
+      instance = new SmoothScroll({ lerp: 0.1, smoothWheel: true, autoRaf: true });
+      setLenis(instance);
+    }
 
-    instance.on("scroll", ScrollTrigger.update);
-    const raf = (time: number) => instance.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
+    if (mouse.matches) void enable();
     return () => {
-      gsap.ticker.remove(raf);
-      instance.destroy();
+      disposed = true;
+      instance?.destroy();
       setLenis(null);
     };
-  }, []);
+  }, [reduced]);
 
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 }

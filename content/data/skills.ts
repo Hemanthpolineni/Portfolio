@@ -1,37 +1,12 @@
 import type { SkillGroup } from "@/types";
 
-// Source: LinkedIn top skills + tech stack named in the summary/experience.
 export const skillGroups: SkillGroup[] = [
-  {
-    title: "Backend & APIs",
-    items: ["Python", "FastAPI", "REST API Design", "PostgreSQL", "SQL", "Query Optimization"],
-  },
-  {
-    title: "Cloud",
-    items: ["AWS", "Amazon S3", "EC2", "AWS Lambda", "Serverless"],
-  },
-  {
-    title: "Data & Analytics",
-    items: ["pandas", "Power BI", "EDA", "Statistical Data Analysis", "ANOVA", "Machine Learning"],
-  },
-  {
-    title: "Web",
-    items: ["JavaScript", "React.js", "Next.js"],
-  },
+  { title: "Backend Engineering", items: ["Python", "FastAPI", "PostgreSQL", "SQL", "REST APIs"] },
+  { title: "Artificial Intelligence", items: ["OpenAI", "Azure OpenAI", "AI Agents", "MCP", "RAG", "Voice Agents"] },
+  { title: "Data Engineering", items: ["Azure Databricks", "PySpark", "Delta Lake", "Unity Catalog", "Genie"] },
+  { title: "Cloud & Infrastructure", items: ["AWS", "Lambda", "S3", "CloudFront", "IAM"] },
+  { title: "Web Development", items: ["Next.js", "React", "JavaScript", "SharePoint", "SMTP"] },
+  { title: "Analytics & Machine Learning", items: ["pandas", "NumPy", "Power BI", "ML", "Matplotlib", "Seaborn"] },
 ];
 
-// Flat list for the hero marquee.
-export const marqueeSkills: string[] = [
-  "Python",
-  "FastAPI",
-  "PostgreSQL",
-  "SQL",
-  "AWS",
-  "Amazon S3",
-  "Lambda",
-  "pandas",
-  "Power BI",
-  "Machine Learning",
-  "Next.js",
-  "React",
-];
+export const marqueeSkills = ["Python", "FastAPI", "PostgreSQL", "Azure Databricks", "PySpark", "OpenAI", "MCP", "RAG", "SQL", "AWS", "Next.js", "React"];

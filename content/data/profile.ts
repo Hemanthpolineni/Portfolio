@@ -1,27 +1,23 @@
 import type { Profile } from "@/types";
 
-// Source: LinkedIn profile export (Hemanth Polineni).
-// TODO(you): confirm GitHub URL below.
 export const profile: Profile = {
   name: "Hemanth Polineni",
-  role: "Associate Software Engineer",
-  headline:
-    "Associate Software Engineer @ NCompas · Backend & Cloud (Python, FastAPI, AWS)",
-  tagline:
-    "Building reliable backend systems today — and building toward data engineering, one system at a time.",
-  taglineEmphasis: "and building toward data engineering",
+  role: "Software Engineer",
+  headline: "Hemanth Polineni builds backend systems, enterprise data models and AI agents at NCompas using FastAPI, Azure Databricks and OpenAI.",
+  tagline: "Software Engineer — Backend, Data & AI",
+  taglineEmphasis: "Backend, Data & AI",
   location: "Hyderabad, India",
-  availability: "Open to backend, cloud & data conversations.",
+  availability: "Open to conversations about backend, data and AI.",
   email: "hemanthpolineni4@gmail.com",
   bio: [
-    "Associate Software Engineer at NCompas, building production full-stack applications with FastAPI, Next.js, and PostgreSQL. Computer Science Engineer (B.Tech, KL University — 9.23 CGPA).",
-    "My work focuses on backend development, API design, database systems, query optimization, and building reliable software that solves real business problems.",
-    "I'm deliberately building on that foundation toward data engineering — pipelines, cloud-native data infrastructure, and analytics systems — because strong backend engineering is exactly what data engineering is built on.",
+    "I’m Hemanth, a software engineer based in Hyderabad.",
+    "At NCompas, I build APIs and AI agents and model business data in Azure Databricks.",
+    "I’m pursuing an MBA in Operations and Data Science to understand how teams use the software I build.",
   ],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/hemanth-polineni/", handle: "hemanthpolineni" },
     { label: "GitHub", href: "https://github.com/Hemanthpolineni", handle: "Hemanthpolineni" },
     { label: "Email", href: "mailto:hemanthpolineni4@gmail.com", handle: "hemanthpolineni4@gmail.com" },
   ],
-  portfolioUrl: "https://polineni-hemanth.lovable.app/",
+  portfolioUrl: "https://hemant-polineni.vercel.app/",
 };

@@ -1,4 +1,3 @@
-"use client";
 import type { ElementType, ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
@@ -9,14 +8,12 @@ export function AnimatedHeading({
   className,
   delay = 0,
   immediate = false,
-  play = true,
 }: {
   children: ReactNode;
   as?: ElementType;
   className?: string;
   delay?: number;
   immediate?: boolean;
-  play?: boolean;
 }) {
   return (
     <Reveal
@@ -25,7 +22,6 @@ export function AnimatedHeading({
       className={className}
       delay={delay}
       immediate={immediate}
-      play={play}
     >
       {children}
     </Reveal>

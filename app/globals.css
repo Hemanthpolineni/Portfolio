@@ -1,3 +1,4 @@
+@import "./wordmark.css";
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
@@ -8,7 +9,7 @@
 :root {
   --bg: #f2efe8;
   --fg: #17150f;
-  --muted: #78736a;
+  --muted: #686359;
   --line: #d9d4c7;
   --accent: #17150f;
   --card: #ebe7dd;
@@ -17,7 +18,7 @@
 [data-theme="dark"] {
   --bg: #0e0d0b;
   --fg: #ece8de;
-  --muted: #8b877d;
+  --muted: #aaa599;
   --line: #23211d;
   --accent: #ece8de;
   --card: #16140f;
@@ -38,7 +39,7 @@
   /* Fluid type scale (size / line-height / tracking).
      Instrument Serif is narrower and higher-contrast than a text serif, so it
      needs looser tracking and a touch more leading than a display grotesk would. */
-  --text-display: clamp(3.25rem, 13vw, 12rem);
+  --text-display: min(13vw, 12rem);
   --text-display--line-height: 0.9;
   --text-display--letter-spacing: -0.02em;
 
@@ -173,6 +174,7 @@ html.cursor-none * {
   -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
+@media (pointer: fine) {
 /* Filmic grain overlay — multiplies into the cream, screens over the ink. */
 body::after {
   content: "";
@@ -182,7 +184,7 @@ body::after {
   pointer-events: none;
   opacity: 0.05;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] body::after {
@@ -190,6 +192,7 @@ body::after {
   opacity: 0.07;
 }
 
+}
 /* Infinite marquee. */
 @keyframes marquee {
   from {
@@ -278,5 +281,44 @@ body::after {
   }
   body::after {
     display: none;
+  }
+}
+
+/* Keep section headings below the fixed navigation on fragment links. */
+main section[id] { scroll-margin-top: 5rem; }
+
+header nav a[aria-current] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.45rem;
+}
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+  .marquee-track > span[data-copy] { display: none; }
+}
+
+.page-progress { transform: scaleX(0); }
+
+@keyframes page-read {
+  to { transform: scaleX(1); }
+}
+@keyframes text-arrival {
+  from { transform: translateY(var(--rise)) }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter-now { animation: text-arrival .5s ease-out var(--delay) backwards; }
+  @supports (animation-timeline: scroll()) {
+    .page-progress {
+      animation: page-read linear both;
+      animation-timeline: scroll(root);
+    }
+    .enter-on-scroll {
+      animation: text-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
   }
 }

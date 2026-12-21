@@ -1,31 +1,20 @@
 import { Section } from "@/components/primitives/Section";
 import { Label } from "@/components/primitives/Label";
-import { EditorialRow } from "@/components/primitives/EditorialRow";
 import { getSkillGroups } from "@/content/registry";
 
-const NOTE = "The vocabulary I think in, day to day — not a checklist.";
-
 export function SkillsDetail() {
-  const groups = getSkillGroups();
-
   return (
     <Section id="skills">
-      <EditorialRow
-        label={<Label>Engineering Capabilities</Label>}
-        aside={<p className="serif-italic mt-tight max-w-[28ch] text-h3 text-muted">{NOTE}</p>}
-      >
-        <div className="border-t border-line">
-          {groups.map((g, i) => (
-            <div key={g.title} className="border-b border-line py-group">
-              <Label>#{String(i + 1).padStart(2, "0")}</Label>
-              <div className="mt-tight grid gap-tight md:grid-cols-[1fr_1.4fr] md:items-baseline md:gap-group">
-                <h3 className="serif text-h3">{g.title}</h3>
-                <p className="serif-italic text-lead text-muted">{g.items.join(" · ")}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </EditorialRow>
+      <h2 className="pb-4"><Label marker>Engineering capabilities</Label></h2>
+      <ol className="grid grid-cols-2 gap-x-5 border-b border-line md:grid-cols-3 md:gap-x-10">
+        {getSkillGroups().map(({ title, items }, index) => (
+          <li key={title} className="border-t border-line py-5 md:py-7">
+            <Label>{String(index + 1).padStart(2, "0")}</Label>
+            <h3 className="serif mt-2 text-[clamp(1.35rem,2.45vw,2.6rem)] leading-[1.1] text-balance">{title}</h3>
+            <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-muted lg:text-base">{items.join(" · ")}</p>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

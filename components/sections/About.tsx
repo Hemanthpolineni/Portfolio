@@ -11,13 +11,13 @@ export function About() {
   return (
     <Section id="about">
       <SectionHeader marker="Profile" meta={location} align="right">
-        An engineer, <span className="serif-italic">in his own words.</span>
+        About <span className="serif-italic">me.</span>
       </SectionHeader>
 
       <EditorialRow label="About" className="mt-group">
         {lead && <RevealText className="text-h3">{lead}</RevealText>}
         {rest.map((text, i) => (
-          <RevealText key={i} className="mt-group text-lead text-muted">
+          <RevealText key={i} className="mt-3 text-lead text-muted">
             {text}
           </RevealText>
         ))}

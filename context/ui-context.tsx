@@ -2,9 +2,6 @@
 import { createContext, useCallback, useContext, useState } from "react";
 
 interface UIContextValue {
-  /** True once the preloader has finished. Gates hero entrance. */
-  ready: boolean;
-  setReady: (v: boolean) => void;
   menuOpen: boolean;
   setMenuOpen: (v: boolean) => void;
   toggleMenu: () => void;
@@ -13,12 +10,11 @@ interface UIContextValue {
 const UIContext = createContext<UIContextValue | null>(null);
 
 export function UIProvider({ children }: { children: React.ReactNode }) {
-  const [ready, setReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleMenu = useCallback(() => setMenuOpen((v) => !v), []);
 
   return (
-    <UIContext.Provider value={{ ready, setReady, menuOpen, setMenuOpen, toggleMenu }}>
+    <UIContext.Provider value={{ menuOpen, setMenuOpen, toggleMenu }}>
       {children}
     </UIContext.Provider>
   );

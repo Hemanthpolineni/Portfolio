@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
 import { Navbar } from "@/components/chrome/Navbar";
 import { MobileMenu } from "@/components/chrome/MobileMenu";
 import { Cursor } from "@/components/chrome/Cursor";
-import { Preloader } from "@/components/chrome/Preloader";
 import { ScrollProgress } from "@/components/chrome/ScrollProgress";
 import { Footer } from "@/components/chrome/Footer";
 import { getProfile } from "@/content/registry";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-
-// The editorial voice: roman for statements, italic for the emphasised fragment.
-// Instrument Serif is a static face — one weight, no axes — so `weight` is required
-// and there is no lighter cut to reach for. Display sizes only; body copy is sans.
-const instrumentSerif = Instrument_Serif({
+// Serve only the Latin faces and weights used by the portfolio.
+const geistSans = localFont({ src: "./fonts/geist.woff2", variable: "--font-geist-sans" });
+const geistMono = localFont({ src: "./fonts/geist-mono.woff2", variable: "--font-geist-mono" });
+const instrumentSerif = localFont({
   variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
+  preload: false,
+  src: [
+    { path: "./fonts/instrument.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-italic.woff2", weight: "400", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
 const profile = getProfile();
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const titleDefault = `${profile.name} — ${profile.role}`;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hemant-polineni.vercel.app";
+const titleDefault = `${profile.name} | ${profile.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -62,7 +60,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <a href="#main" className="skip-link">
             Skip to content
           </a>
-          <Preloader />
           <ScrollProgress />
           <Cursor />
           <Navbar />
