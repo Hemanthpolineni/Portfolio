@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [{
+      source: "/:path*",
+      has: [{ type: "host", value: "hemant-polineni[.]vercel[.]app" }],
+      destination: "https://hemanth-polineni.vercel.app/:path*",
+      permanent: true,
+    }];
+  },
 };
 
 export default nextConfig;

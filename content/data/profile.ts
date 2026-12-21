@@ -19,5 +19,5 @@ export const profile: Profile = {
     { label: "GitHub", href: "https://github.com/Hemanthpolineni", handle: "Hemanthpolineni" },
     { label: "Email", href: "mailto:hemanthpolineni4@gmail.com", handle: "hemanthpolineni4@gmail.com" },
   ],
-  portfolioUrl: "https://hemant-polineni.vercel.app/",
+  portfolioUrl: "https://hemanth-polineni.vercel.app/",
 };

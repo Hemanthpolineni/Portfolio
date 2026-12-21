@@ -23,7 +23,7 @@ const instrumentSerif = localFont({
 });
 
 const profile = getProfile();
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hemant-polineni.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hemanth-polineni.vercel.app";
 const titleDefault = `${profile.name} | ${profile.tagline}`;
 
 export const metadata: Metadata = {

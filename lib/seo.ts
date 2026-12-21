@@ -1,7 +1,7 @@
 import type { Project } from "@/types";
 import { getProfile } from "@/content/registry";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hemant-polineni.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hemanth-polineni.vercel.app";
 
 /** schema.org Person structured data for the homepage. */
 export function personJsonLd() {
