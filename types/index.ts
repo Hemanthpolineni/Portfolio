@@ -59,6 +59,7 @@ export interface Project {
   outcome: string;
   stack: string[];
   metrics?: Metric[];
+  workflow?: string[];
   links?: ProjectLink[];
   featured?: boolean;
 }

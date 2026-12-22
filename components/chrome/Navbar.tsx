@@ -93,10 +93,12 @@ export function Navbar() {
               {s.label}
             </a>
           ))}
+          <a href="/Hemanth-Polineni-Resume.pdf" download className="inline-flex min-h-11 items-center text-sm font-medium hover:underline">Resume ↓</a>
           <ThemeToggle />
         </nav>
 
         <div className="flex shrink-0 items-center gap-3 md:hidden">
+          <a href="/Hemanth-Polineni-Resume.pdf" download className="inline-flex min-h-11 items-center text-sm font-medium hover:underline">Resume ↓</a>
           <ThemeToggle />
           <button
             type="button"

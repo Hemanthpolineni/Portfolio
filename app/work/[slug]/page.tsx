@@ -59,6 +59,9 @@ export default async function CaseStudy({ params }: Params) {
             {project.title}
           </AnimatedHeading>
           <p className="mt-6 max-w-2xl text-lead text-muted">{project.summary}</p>
+          {project.links?.map(link => (
+            <a key={link.href} href={link.href} className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">{link.label} ↗</a>
+          ))}
         </header>
         <dl className="grid gap-4 border-y border-line py-6 sm:grid-cols-3">
           {facts.map(([label, value]) => (
@@ -68,6 +71,19 @@ export default async function CaseStudy({ params }: Params) {
             </div>
           ))}
         </dl>
+        {project.workflow && (
+          <figure className="mt-8">
+            <figcaption className="label-mono">Example workflow</figcaption>
+            <ol className="mt-4 flex flex-col gap-2 md:flex-row">
+              {project.workflow.map((step, index) => (
+                <li key={step} className="flex flex-1 flex-col items-center gap-2 md:flex-row">
+                  {index > 0 && <span aria-hidden className="rotate-90 text-muted md:rotate-0">→</span>}
+                  <span className="flex w-full items-center justify-center self-stretch rounded-xl border border-line p-4 text-center text-sm">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </figure>
+        )}
         <div className="divide-y divide-line py-5">
           {sections.map(([label, text], index) => (
             <section key={label} className="grid gap-3 py-7 md:grid-cols-[1fr_2fr]">

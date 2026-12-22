@@ -34,7 +34,7 @@ export function Contact() {
       <div className="mt-5 flex flex-wrap gap-5 border-t border-line pt-6">
         <span className="w-full sm:mr-auto sm:w-auto">{location}</span>
         <a href="/Hemanth-Polineni-Resume.pdf" download className="hover:underline">
-          <span className="sr-only">Download </span>Résumé (PDF) <span aria-hidden>↓</span>
+          <span className="sr-only">Download </span>Resume (PDF) <span aria-hidden>↓</span>
         </a>
         {socials.filter(s => s.href.startsWith("https:")).map(s => (
           <a key={s.href} href={s.href} className="hover:underline">{s.label} ↗</a>
