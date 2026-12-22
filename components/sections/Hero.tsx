@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { AnimatedHeading } from "@/components/primitives/AnimatedHeading";
 import { Reveal } from "@/components/primitives/Reveal";
 import { Label } from "@/components/primitives/Label";
@@ -41,7 +42,7 @@ export function Hero() {
           </div>
           <div className="mt-2 flex justify-center gap-6 text-sm text-muted">
             {socials.filter(s => s.href.startsWith("https:")).map(s => (
-              <a key={s.href} className="inline-flex min-h-11 items-center hover:underline" href={s.href}>{s.label} ↗</a>
+              <a key={s.href} className="inline-flex min-h-11 items-center hover:underline" href={s.href}>{s.label} <ArrowUpRight aria-hidden className="inline size-[1em] shrink-0" /></a>
             ))}
           </div>
         </div>

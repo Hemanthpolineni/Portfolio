@@ -60,7 +60,7 @@ export default async function CaseStudy({ params }: Params) {
           </AnimatedHeading>
           <p className="mt-6 max-w-2xl text-lead text-muted">{project.summary}</p>
           {project.links?.map(link => (
-            <a key={link.href} href={link.href} className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">{link.label} ↗</a>
+            <a key={link.href} href={link.href} className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">{link.label} <ArrowUpRight aria-hidden className="inline size-[1em] shrink-0" /></a>
           ))}
         </header>
         <dl className="grid gap-4 border-y border-line py-6 sm:grid-cols-3">

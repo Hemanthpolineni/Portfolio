@@ -37,7 +37,7 @@ export function Contact() {
           <span className="sr-only">Download </span>Resume (PDF) <span aria-hidden>↓</span>
         </a>
         {socials.filter(s => s.href.startsWith("https:")).map(s => (
-          <a key={s.href} href={s.href} className="hover:underline">{s.label} ↗</a>
+          <a key={s.href} href={s.href} className="hover:underline">{s.label} <ArrowUpRight aria-hidden className="inline size-[1em] shrink-0" /></a>
         ))}
       </div>
     </Section>
