@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     "slug": "organizational-intelligence-layer",
     "index": "01",
+    "workflow": ["Eight data sources", "PySpark and Databricks SQL", "Shared entity model", "Explore with Genie"],
     "title": "Organizational Intelligence Layer (OIL)",
     "category": "Data engineering",
     "stack": [
@@ -14,7 +15,7 @@ export const projects: Project[] = [
       "Databricks SQL",
       "Databricks Genie"
     ],
-    "summary": "I helped connect eight enterprise data sources through a shared ontology in Azure Databricks.",
+    "summary": "I transformed records from eight enterprise sources and helped map them to a shared data model in Azure Databricks.",
     "role": "Contributor",
     "featured": true,
     "metrics": [
@@ -31,6 +32,7 @@ export const projects: Project[] = [
   {
     "slug": "ai-voice-agents",
     "index": "02",
+    "workflow": ["Caller describes a request", "Agent collects details", "Caller corrects an answer", "Agent updates the request"],
     "title": "AI Voice Agents",
     "category": "Conversational AI",
     "stack": [
@@ -41,17 +43,18 @@ export const projects: Project[] = [
       "ElevenLabs",
       "Deepgram"
     ],
-    "summary": "I helped build voice agents that handle business requests over the phone.",
+    "summary": "I worked on conversational logic for phone agents that handle requests across multiple turns.",
     "role": "Contributor",
     "featured": true,
     "overview": "Callers can give information over several turns or correct an earlier answer. A voice agent needs to keep track of which parts of the request have changed.",
-    "contribution": "I worked on the conversational part of the agents using OpenAI and Azure OpenAI. Our team also used LiveKit, Twilio, ElevenLabs and Deepgram for real-time voice interactions.",
+    "contribution": "I used OpenAI and Azure OpenAI for the conversational logic. For example, if a caller changes a quantity from five to eight, the agent needs to keep the other details and replace only the quantity. Our team also used LiveKit, Twilio, ElevenLabs and Deepgram for real-time voice interactions.",
     "outcome": "The team built phone agents for specific business workflows, allowing callers to describe requests in their own words.",
     "scope": "Enterprise"
   },
   {
     "slug": "ai-agents-mcp",
     "index": "03",
+    "workflow": ["Customer request", "Discover MCP tool inputs", "Submit structured call", "Return result to agent"],
     "title": "AI Agents & MCP Integrations",
     "category": "Applied AI",
     "stack": [
@@ -59,7 +62,7 @@ export const projects: Project[] = [
       "AI agents",
       "API integrations"
     ],
-    "summary": "I connected AI agents to business tools and worked on agents that help prepare quotes.",
+    "summary": "I integrated business tools with AI agents through MCP and contributed to agents that prepare customer quotes.",
     "role": "Contributor",
     "featured": true,
     "overview": "A customer can describe a quote request conversationally. Business tools often need the same information as a set of structured fields.",
@@ -126,6 +129,7 @@ export const projects: Project[] = [
   {
     "slug": "loan-risk-analysis",
     "index": "07",
+    "links": [{ "label": "View on GitHub", "href": "https://github.com/Hemanthpolineni/Loan-Risk-Analysis" }],
     "title": "Loan Risk Analysis",
     "category": "Data analytics",
     "stack": [
@@ -147,6 +151,7 @@ export const projects: Project[] = [
   {
     "slug": "autism-prediction",
     "index": "08",
+    "links": [{ "label": "View on GitHub", "href": "https://github.com/Hemanthpolineni/Autism-Prediction" }],
     "title": "Autism Screening Prediction",
     "category": "Machine learning",
     "stack": [

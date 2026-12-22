@@ -44,6 +44,7 @@ export const projectSchema = z.object({
   outcome: z.string().min(1),
   stack: z.array(z.string().min(1)).min(1),
   metrics: z.array(metricSchema).optional(),
+  workflow: z.array(z.string().min(1)).min(2).optional(),
   links: z.array(z.object({ label: z.string().min(1), href: z.string().min(1) })).optional(),
   featured: z.boolean().optional(),
 });

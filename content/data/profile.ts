@@ -8,16 +8,16 @@ export const profile: Profile = {
   taglineEmphasis: "Backend, Data & AI",
   location: "Hyderabad, India",
   availability: "Open to conversations about backend, data and AI.",
-  email: "hemanthpolineni4@gmail.com",
+  email: "polinenihemanth02@gmail.com",
   bio: [
     "I’m Hemanth, a software engineer based in Hyderabad.",
-    "At NCompas, I build APIs and AI agents and model business data in Azure Databricks.",
+    "At NCompas, I’ve connected eight data sources in Azure Databricks and worked on voice agents that take requests over the phone.",
     "I’m pursuing an MBA in Operations and Data Science to understand how teams use the software I build.",
   ],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/hemanth-polineni/", handle: "hemanthpolineni" },
     { label: "GitHub", href: "https://github.com/Hemanthpolineni", handle: "Hemanthpolineni" },
-    { label: "Email", href: "mailto:hemanthpolineni4@gmail.com", handle: "hemanthpolineni4@gmail.com" },
+    { label: "Email", href: "mailto:polinenihemanth02@gmail.com", handle: "polinenihemanth02@gmail.com" },
   ],
   portfolioUrl: "https://hemanth-polineni.vercel.app/",
 };

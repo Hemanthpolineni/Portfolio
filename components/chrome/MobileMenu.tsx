@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { useLenis } from "@/components/providers/SmoothScrollProvider";
 import { useUI } from "@/context/ui-context";
 import { SECTIONS } from "@/lib/constants";
@@ -41,7 +41,7 @@ export function MobileMenu() {
           ))}
         </nav>
         <div className="mt-auto flex flex-wrap gap-5 pb-6">
-          {getProfile().socials.map(s => <a key={s.href} href={s.href} onClick={() => setMenuOpen(false)}>{s.label} ↗</a>)}
+          {getProfile().socials.map(s => <a key={s.href} href={s.href} onClick={() => setMenuOpen(false)}>{s.label} <ArrowUpRight aria-hidden className="inline size-[1em] shrink-0" /></a>)}
         </div>
       </div>
     </dialog>

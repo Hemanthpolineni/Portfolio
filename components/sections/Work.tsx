@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Section } from "@/components/primitives/Section";
 import { SectionHeader } from "@/components/primitives/SectionHeader";
@@ -20,7 +21,7 @@ export function Work() {
               <span className="label-mono">{p.index}</span>
               <h3 className="serif text-h3 group-hover:italic">{p.title}</h3>
               <span className="label-mono ml-auto hidden md:block">{p.category}</span>
-              <span className="ml-auto md:ml-0">↗</span>
+              <span className="ml-auto md:ml-0"><ArrowUpRight aria-hidden className="inline size-[1em] shrink-0" /></span>
             </Link>
           ))}
         </div>
